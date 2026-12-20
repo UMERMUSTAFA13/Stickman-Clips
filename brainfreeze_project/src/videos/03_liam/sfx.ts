@@ -1,0 +1,36 @@
+// SOUND EFFECTS - "Liam": every cue starts on the exact frame of its on-screen event (taken from stage.ts). Mixed at 30 % of the voice level by tools/mix_sfx.py.
+import {type Sfx, cue, at} from '../../engine/audio/sfx_api';
+import {SHOT_REAL as R} from './timeline';
+const fr = (n: number) => n / 30;   // frames -> seconds
+export const SFX: Sfx[] = [
+  cue(R.lost + fr(6), 'paper', 'the refugee paper flutters out of his pocket'),
+  cue(at('years', '18', 1, -fr(2)), 'pop', 'the "18 YEARS" calendar card pops up'),
+  cue(R.arrive + fr(4), 'pop', 'the 1988 calendar card pops on the wall'),
+  cue(at('cdg', 'Charles', 1, 0), 'pop', 'the CHARLES DE GAULLE banner pops on the wall'),
+  cue(at('stolen', 'stolen', 1, -fr(14)), 'swish', 'the thief grabs the case and bolts'),
+  cue(at('stolen', 'refugee', 1, 0), 'paper', 'the REFUGEE PAPERS card pops above Mehran'),
+  cue(at('heathrow', 'rejected', 1, 0), 'stamp', 'the REJECTED stamp lands on his papers'),
+  cue(at('heathrow', 'Paris', 1, 0), 'pop', 'the BACK TO PARIS banner pops'),
+  cue(at('wall', 'bizarre', 1, 0), 'thud', 'the LEGAL WALL banner drops in'),
+  cue(at('nodoc', 'enter', 1, 0), 'stamp', 'the NO ENTRY sign pops'),
+  cue(at('noflight', 'flight', 1, 0), 'stamp', 'the NO FLIGHT sign pops'),
+  cue(at('stateless', 'deport', 1, 0), 'stamp', 'the NO DEPORT sign pops'),
+  cue(R.sat + fr(3), 'thud', 'he plops down on the red plastic bench'),
+  cue(at('routine', 'before', 1, 0), 'pop', 'the 6 AM card pops on the wall'),
+  cue(R.news + fr(3), 'paper', 'he flips open the newspaper'),
+  cue(at('eat', 'vouchers', 1, 0), 'pop_soft', 'the meal voucher pops up'),
+  cue(at('hollywood', 'Hollywood', 1, 0), 'pop', 'the HOLLYWOOD banner pops'),
+  cue(at('hollywood', 'Hollywood', 1, fr(8)), 'click', 'the clapperboard pops in'),
+  cue(at('cheque', 'paid', 1, fr(2)), 'cash', 'the $250,000 cheque appears'),
+  cue(at('movie', 'movie', 1, 0), 'click', 'the big clapperboard snaps in'),
+  cue(at('papers', '1999', 1, 0), 'pop', 'the 1999 calendar card pops'),
+  cue(at('papers', 'papers', 1, 0), 'paper', 'the residency permit pops up'),
+  cue(R.refuse + fr(4), 'buzz_wrong', 'he crosses his arms and refuses'),
+  cue(at('home', 'decade', 1, -fr(6)), 'pop', 'OVER A DECADE INSIDE banner pops'),
+  cue(at('home', 'prison', 1, -fr(4)), 'chime_up', 'NOT A PRISON banner pops'),
+  cue(at('onlyhome', 'home', 1, 0), 'pop_soft', 'the HOME banner pops'),
+  cue(at('left', '2006', 1, 0), 'pop', 'the 2006 calendar card pops'),
+  cue(at('left', 'medical', 1, 0), 'pop', 'the MEDICAL EMERGENCY banner pops'),
+  cue(at('back', 'years', 1, 0), 'pop_soft', 'the YEARS LATER banner pops'),
+  cue(at('end', '2022', 1, -fr(20)), 'chime_down', 'the 2022 card appears over the empty bench with a flower'),
+];
