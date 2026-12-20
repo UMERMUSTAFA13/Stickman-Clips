@@ -4,13 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       video_id:
-        description: 'Video ID (e.g., 03_liam or 04_petrov)'
+        description: 'Video ID (e.g., 03_liam, 04_summer, 05_wrinkle, 06_freeze)'
         required: true
-        default: '04_petrov'
+        default: '06_freeze'
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: brainfreeze_project
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -39,4 +42,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.video_id }}-final
-          path: out/final_video.mp4
+          path: brainfreeze_project/out/final_video.mp4
