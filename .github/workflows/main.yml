@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p out
           npx remotion bundle src/index.ts --out-dir bundle
-          npx remotion render bundle Video out/silent.mp4 --muted --concurrency=2 --timeout=240000 --gl=angle
+          npx remotion render bundle Video out/silent.mp4 --muted --concurrency=2 --timeout=240000 --gl=swangle
           if [ -f "final_audio/audio_with_sfx.wav" ]; then
             ffmpeg -i out/silent.mp4 -i final_audio/audio_with_sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k out/final_video.mp4
           else
